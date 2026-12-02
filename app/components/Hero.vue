@@ -10,24 +10,30 @@ const liveProducts = [
 
 <template>
   <section id="home" class="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 md:pb-28 md:pt-24">
-    <p class="rise text-graphite" style="--d: 0ms">
-      Full-stack developer, Lahore. Open to senior and lead roles, and contract work.
-    </p>
+    <div class="grid items-center gap-12 lg:grid-cols-[1fr_24rem] xl:grid-cols-[1fr_27rem]">
+      <div>
+        <p class="rise text-graphite" style="--d: 0ms">
+          Full-stack developer, Lahore. Open to senior and lead roles, and contract work.
+        </p>
 
-    <h1 class="rise mt-6 max-w-4xl text-[2.6rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[4.5rem]" style="--d: 90ms">
-      Twelve years building Laravel, Vue and React products, and keeping them running in production.
-    </h1>
+        <h1 class="rise mt-6 max-w-4xl text-[2.6rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[3.4rem] xl:text-[3.75rem]" style="--d: 90ms">
+          Twelve years building Laravel and Vue products, and keeping them running in production.
+        </h1>
 
-    <p class="rise mt-8 max-w-2xl text-lg text-graphite sm:text-xl" style="--d: 180ms">
-      I own products from the data model to the last screen: APIs, Vue and React front-ends, deployment, and AI
-      features such as natural-language search that hold up under real use. I've been tech lead on small teams
-      and still write most of the code.
-    </p>
+        <p class="rise mt-8 max-w-2xl text-lg text-graphite sm:text-xl" style="--d: 180ms">
+          I own products from the data model to the last screen: APIs, Vue and React front-ends, deployment, and AI
+          features such as natural-language search that hold up under real use. I've been tech lead on small teams
+          and still write most of the code.
+        </p>
 
-    <div class="rise mt-10 flex flex-wrap items-center gap-3" style="--d: 260ms">
-      <NuxtLink to="/#work" class="btn btn-solid">See the work</NuxtLink>
-      <NuxtLink to="/resume/muhammad-ans-resume.pdf" target="_blank" class="btn btn-line">Download CV</NuxtLink>
-      <a href="mailto:ans2003@gmail.com" class="text-link ml-2 inline-flex min-h-11 items-center">ans2003@gmail.com</a>
+        <div class="rise mt-10 flex flex-wrap items-center gap-3" style="--d: 260ms">
+          <NuxtLink to="/#work" class="btn btn-solid">See the work</NuxtLink>
+          <NuxtLink to="/resume/muhammad-ans-resume.pdf" target="_blank" class="btn btn-line">Download CV</NuxtLink>
+          <a href="mailto:ans2003@gmail.com" class="text-link ml-2 inline-flex min-h-11 items-center">ans2003@gmail.com</a>
+        </div>
+      </div>
+
+      <HeroSystem class="rise hidden lg:block" style="--d: 200ms" />
     </div>
 
     <div class="rise mt-20" style="--d: 360ms">
