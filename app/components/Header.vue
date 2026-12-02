@@ -1,130 +1,105 @@
 <script setup lang="ts">
 const links = [
-  { label: 'Home', to: '/' },
+  { label: 'Work', to: '/#work' },
   { label: 'Experience', to: '/#experience' },
   { label: 'Skills', to: '/#skills' },
-  { label: 'Projects', to: '/#projects' },
   { label: 'Contact', to: '/#contact' }
 ]
 
-const resumeUrl = '/resume/muhammad-ans-resume.pdf'
-
-// Mobile menu — the desktop nav is hidden below md, so without this there is
-// no way to reach the sections from a phone.
 const menuOpen = ref(false)
 
 const colorMode = useColorMode()
-const isDark = computed({
-  get () {
-    return colorMode.value === 'dark'
-  },
-  set () {
-    colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
-  }
-})
+const isDark = computed(() => colorMode.value === 'dark')
+function toggleTheme () {
+  colorMode.preference = isDark.value ? 'light' : 'dark'
+}
 </script>
 
 <template>
-  <header class="border-b border-gray-200 dark:border-gray-800 bg-white/75 dark:bg-gray-900/75 backdrop-blur sticky top-0 z-50">
-    <UContainer class="flex items-center justify-between h-16">
-      <div class="flex items-center gap-2">
-        <NuxtLink to="/" class="inline-flex items-center min-h-11 text-xl font-bold font-mono">
-          &lt;M.Ans /&gt;
-        </NuxtLink>
-      </div>
+  <header class="sticky top-0 z-50 border-b border-rule bg-paper/85 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <NuxtLink to="/" class="inline-flex min-h-11 items-center whitespace-nowrap text-[1.05rem] font-bold tracking-tight">
+        Muhammad Ans
+      </NuxtLink>
 
-      <nav class="hidden md:flex items-center gap-2">
-        <UButton
+      <nav class="hidden items-center gap-7 md:flex" aria-label="Sections">
+        <NuxtLink
           v-for="link in links"
           :key="link.label"
           :to="link.to"
-          :variant="link.label === 'Projects' ? 'soft' : 'ghost'"
-          :color="link.label === 'Projects' ? 'primary' : 'gray'"
-          :class="[
-            'rounded-full',
-            link.label === 'Projects' ? 'font-semibold' : ''
-          ]"
+          class="inline-flex min-h-11 items-center text-[0.95rem] text-graphite transition-colors hover:text-ink"
         >
           {{ link.label }}
-        </UButton>
+        </NuxtLink>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <UButton
-          :to="resumeUrl"
-          target="_blank"
-          icon="i-heroicons-arrow-down-tray"
-          size="sm"
-          class="rounded-full hidden sm:inline-flex"
-        >
-          Resume
-        </UButton>
+      <div class="flex items-center gap-1">
+        <div class="hidden sm:block">
+          <NuxtLink to="/resume/muhammad-ans-resume.pdf" target="_blank" class="btn btn-solid !min-h-9 !px-4">
+            Download CV
+          </NuxtLink>
+        </div>
 
         <ClientOnly>
-          <UButton
-            :icon="isDark ? 'i-heroicons-moon-20-solid' : 'i-heroicons-sun-20-solid'"
-            color="gray"
-            variant="ghost"
-            class="rounded-full min-h-11 min-w-11 justify-center"
-            aria-label="Theme"
-            @click="isDark = !isDark"
-          />
+          <button
+            type="button"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-graphite hover:text-ink"
+            :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+            @click="toggleTheme"
+          >
+            <UIcon :name="isDark ? 'i-heroicons-sun' : 'i-heroicons-moon'" class="h-5 w-5" />
+          </button>
           <template #fallback>
-            <div class="w-11 h-11" />
+            <div class="h-11 w-11" />
           </template>
         </ClientOnly>
 
-        <UButton
-          icon="i-heroicons-bars-3"
-          color="gray"
-          variant="ghost"
-          class="rounded-full min-h-11 min-w-11 justify-center md:hidden"
+        <button
+          type="button"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-graphite hover:text-ink md:hidden"
           aria-label="Open menu"
           @click="menuOpen = true"
-        />
+        >
+          <UIcon name="i-heroicons-bars-3" class="h-6 w-6" />
+        </button>
       </div>
-    </UContainer>
+    </div>
 
     <USlideover v-model:open="menuOpen" :ui="{ content: 'w-[82vw] max-w-xs' }">
       <template #content>
-        <div class="flex flex-col h-full p-4">
-          <div class="flex items-center justify-between mb-6">
-            <span class="text-xl font-bold font-mono">&lt;M.Ans /&gt;</span>
-            <UButton
-              icon="i-heroicons-x-mark"
-              color="gray"
-              variant="ghost"
-              class="rounded-full min-h-11 min-w-11 justify-center"
+        <div class="flex h-full flex-col bg-paper p-5">
+          <div class="mb-8 flex items-center justify-between">
+            <span class="text-lg font-bold">Muhammad Ans</span>
+            <button
+              type="button"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-graphite hover:text-ink"
               aria-label="Close menu"
               @click="menuOpen = false"
-            />
+            >
+              <UIcon name="i-heroicons-x-mark" class="h-6 w-6" />
+            </button>
           </div>
 
-          <nav class="flex flex-col gap-1">
-            <UButton
+          <nav class="flex flex-col" aria-label="Sections">
+            <NuxtLink
               v-for="link in links"
               :key="link.label"
               :to="link.to"
-              size="lg"
-              :variant="link.label === 'Projects' ? 'soft' : 'ghost'"
-              :color="link.label === 'Projects' ? 'primary' : 'gray'"
-              class="rounded-full min-h-11 justify-start"
+              class="flex min-h-12 items-center border-b border-rule text-lg font-semibold"
               @click="menuOpen = false"
             >
               {{ link.label }}
-            </UButton>
+            </NuxtLink>
           </nav>
 
-          <UButton
-            :to="resumeUrl"
+          <NuxtLink
+            to="/resume/muhammad-ans-resume.pdf"
             target="_blank"
-            icon="i-heroicons-arrow-down-tray"
-            size="lg"
-            class="rounded-full min-h-11 justify-center mt-6"
+            class="btn btn-solid mt-8 justify-center"
             @click="menuOpen = false"
           >
-            Resume
-          </UButton>
+            Download CV
+          </NuxtLink>
         </div>
       </template>
     </USlideover>

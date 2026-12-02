@@ -8,6 +8,7 @@ interface Project {
   image: string
   images?: string[]
   captions?: string[]
+  highlights?: string[]
   liveRestricted?: boolean
   links: { demo: string; repo: string }
 }
@@ -72,7 +73,7 @@ watch(() => props.project, async (project) => {
     <template #content>
       <div v-if="project" class="max-h-[90vh] overflow-y-auto">
         <!-- Gallery header — only rendered when images are actually provided -->
-        <div v-if="project.images?.length" class="relative bg-gray-100 dark:bg-gray-800 rounded-t-lg overflow-hidden">
+        <div v-if="project.images?.length" class="relative overflow-hidden rounded-t-lg bg-band">
           <ClientOnly>
             <swiper-container
               ref="galleryRef"
@@ -84,7 +85,7 @@ watch(() => props.project, async (project) => {
                 <img
                   :src="img"
                   :alt="`${project.title} screenshot ${i + 1}`"
-                  class="w-full h-full object-contain bg-gray-200 dark:bg-gray-900"
+                  class="h-full w-full bg-band object-contain"
                 >
               </swiper-slide>
             </swiper-container>
@@ -99,6 +100,7 @@ watch(() => props.project, async (project) => {
               icon="i-heroicons-chevron-left"
               size="md"
               class="absolute top-1/2 left-3 -translate-y-1/2 z-10 rounded-full !bg-gray-900/70 hover:!bg-gray-900/90 !text-white !ring-0 backdrop-blur"
+              aria-label="Previous screenshot"
               :disabled="isBeginning"
               @click="goPrev"
             />
@@ -106,6 +108,7 @@ watch(() => props.project, async (project) => {
               icon="i-heroicons-chevron-right"
               size="md"
               class="absolute top-1/2 right-3 -translate-y-1/2 z-10 rounded-full !bg-gray-900/70 hover:!bg-gray-900/90 !text-white !ring-0 backdrop-blur"
+              aria-label="Next screenshot"
               :disabled="isEnd"
               @click="goNext"
             />
@@ -118,77 +121,61 @@ watch(() => props.project, async (project) => {
           <UButton
             icon="i-heroicons-x-mark"
             size="sm"
+            aria-label="Close"
             class="absolute top-3 right-3 z-10 rounded-full !bg-gray-900/70 hover:!bg-gray-900/90 !text-white !ring-0 backdrop-blur"
             @click="open = false"
           />
         </div>
 
-        <div
+        <p
           v-if="project.images?.length && activeCaption"
-          class="px-6 pt-4 pb-1 flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300"
+          class="px-6 pt-4 text-[0.95rem] text-graphite"
         >
-          <UIcon name="i-heroicons-sparkles" class="w-4 h-4 mt-0.5 shrink-0 text-primary-500" />
-          <span>{{ activeCaption }}</span>
-        </div>
+          {{ activeCaption }}
+        </p>
 
-        <!-- No-gallery header — just a close button, no image/placeholder banner -->
-        <div v-else class="flex justify-end p-3">
-          <UButton
-            icon="i-heroicons-x-mark"
-            size="sm"
-            variant="soft"
-            color="gray"
-            class="rounded-full"
+        <!-- No-gallery header: just a close button -->
+        <div v-else-if="!project.images?.length" class="flex justify-end p-3">
+          <button
+            type="button"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-graphite hover:text-ink"
+            aria-label="Close"
             @click="open = false"
-          />
+          >
+            <UIcon name="i-heroicons-x-mark" class="h-6 w-6" />
+          </button>
         </div>
 
         <div class="p-6" :class="project.images?.length ? '' : 'pt-0'">
-          <h3 class="text-2xl font-bold mb-1">{{ project.title }}</h3>
-
-          <div v-if="project.role || project.period" class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 text-sm">
-            <span v-if="project.role" class="font-medium text-primary-500">{{ project.role }}</span>
-            <span v-if="project.role && project.period" class="text-gray-300 dark:text-gray-600">·</span>
-            <span v-if="project.period" class="text-gray-500 dark:text-gray-400">{{ project.period }}</span>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h3 class="text-2xl font-bold tracking-tight">{{ project.title }}</h3>
+            <span v-if="project.period" class="text-graphite">{{ project.period }}</span>
           </div>
+          <p v-if="project.role" class="mt-1 font-semibold text-accent">{{ project.role }}</p>
 
-          <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-            {{ project.description }}
+          <p class="mt-4 text-graphite">{{ project.description }}</p>
+
+          <ul v-if="project.highlights?.length" class="mt-5 space-y-3 text-graphite">
+            <li v-for="item in project.highlights" :key="item" class="border-l-2 border-accent pl-4">{{ item }}</li>
+          </ul>
+
+          <p class="mt-5 text-[0.95rem]"><span class="font-semibold">Stack:</span> {{ project.tags.join(', ') }}</p>
+
+          <p v-if="project.liveRestricted" class="mt-4 flex items-center gap-2 text-[0.95rem] text-graphite">
+            <UIcon name="i-heroicons-lock-closed" class="h-4 w-4 shrink-0" />
+            Private client system. I can walk through it in an interview.
           </p>
 
-          <div class="flex flex-wrap gap-2 mb-6">
-            <UBadge v-for="tag in project.tags" :key="tag" size="sm" variant="subtle" class="rounded-full">
-              {{ tag }}
-            </UBadge>
-          </div>
-
-          <div v-if="project.liveRestricted" class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-4">
-            <UIcon name="i-heroicons-lock-closed" class="w-4 h-4 shrink-0" />
-            Private client system — not publicly accessible. Happy to walk through the architecture and code in an interview.
-          </div>
-
-          <div class="flex items-center gap-3">
-            <UButton
-              v-if="project.links.demo"
-              :to="project.links.demo"
-              target="_blank"
-              icon="i-heroicons-arrow-top-right-on-square"
-              class="rounded-full"
-            >
-              Visit Live Site
-            </UButton>
-            <UButton
-              v-if="project.links.repo"
-              :to="project.links.repo"
-              target="_blank"
-              variant="soft"
-              color="gray"
-              icon="i-simple-icons-github"
-              class="rounded-full"
-            >
-              Code
-            </UButton>
-          </div>
+          <a
+            v-if="project.links.demo"
+            :href="project.links.demo"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-solid mt-6"
+          >
+            Visit live site
+            <UIcon name="i-heroicons-arrow-up-right" class="h-4 w-4" />
+          </a>
         </div>
       </div>
     </template>

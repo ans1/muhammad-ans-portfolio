@@ -1,141 +1,54 @@
 <script setup lang="ts">
-const socialLinks = [
-  { icon: 'i-simple-icons-github', to: 'https://github.com/ans1', label: 'GitHub' },
-  { icon: 'i-simple-icons-linkedin', to: 'https://linkedin.com/in/muhammadans', label: 'LinkedIn' },
-  { icon: 'i-heroicons-envelope', to: 'mailto:ans2003@gmail.com', label: 'Email' }
+// Products that are live today. This list is the proof, so it leads the page.
+const liveProducts = [
+  { name: 'Safareva', what: 'Travel marketplace, built solo', url: 'https://safareva.com/', host: 'safareva.com' },
+  { name: 'Agilestsol EV', what: 'Quotes and invoices for an EV-charger retailer', url: 'https://ev.agilestsol.com/', host: 'ev.agilestsol.com' },
+  { name: 'UQU Journals', what: 'Journal publishing for Umm Al-Qura University', url: 'https://production.uqujournalsys.org/', host: 'uqujournalsys.org' }
 ]
-
-const resumeUrl = '/resume/muhammad-ans-resume.pdf'
 </script>
 
 <template>
-  <section id="home" v-reveal="{ y: 24, duration: 800 }" class="py-20 md:py-32 flex items-center justify-center min-h-[calc(100vh-4rem)]">
-    <UContainer>
-      <div class="flex flex-col md:flex-row items-center gap-12">
-        <div v-reveal="{ y: 16, delay: 80, duration: 800 }" class="flex-1 text-center md:text-left space-y-6">
-          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-4">
-            <UBadge variant="subtle" size="lg" class="rounded-full">
-              Available for hire
-            </UBadge>
-            <UBadge variant="soft" color="primary" size="lg" icon="i-heroicons-sparkles" class="rounded-full">
-              Production AI Integration
-            </UBadge>
-          </div>
-          
-          <h1 class="text-5xl md:text-6xl font-bold tracking-tight text-gray-900 dark:text-white">
-            Hi, I'm <span class="text-primary-500">Muhammad</span>
-            <br />
-            Fullstack Developer
-          </h1>
-          
-          <p class="text-xl text-gray-500 dark:text-gray-400 max-w-2xl leading-relaxed">
-            I build production web applications — 10+ years across
-            <span class="text-gray-900 dark:text-gray-200 font-semibold">Laravel</span>,
-            <span class="text-gray-900 dark:text-gray-200 font-semibold">Nuxt</span>,
-            <span class="text-gray-900 dark:text-gray-200 font-semibold">Vue 3</span>
-            and <span class="text-gray-900 dark:text-gray-200 font-semibold">React</span>
-            — and I ship
-            <span class="text-gray-900 dark:text-gray-200 font-semibold">production AI features</span>:
-            natural-language search, structured extraction and embedding-backed retrieval.
-          </p>
+  <section id="home" class="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 md:pb-28 md:pt-24">
+    <p class="rise text-graphite" style="--d: 0ms">
+      Full-stack developer, Lahore. Open to senior and lead roles, and contract work.
+    </p>
 
-          <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-4">
-            <UButton
-              size="xl"
-              to="#projects"
-              icon="i-heroicons-briefcase"
-              class="rounded-full min-h-11"
-            >
-              View Projects
-            </UButton>
+    <h1 class="rise mt-6 max-w-4xl text-[2.6rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[4.5rem]" style="--d: 90ms">
+      Twelve years building Laravel and Vue products, and keeping them running in production.
+    </h1>
 
-            <UButton
-              size="xl"
-              variant="soft"
-              to="#contact"
-              icon="i-heroicons-chat-bubble-bottom-center-text"
-              class="rounded-full min-h-11"
-            >
-              Contact Me
-            </UButton>
+    <p class="rise mt-8 max-w-2xl text-lg text-graphite sm:text-xl" style="--d: 180ms">
+      I own products from the data model to the last screen: APIs, Nuxt front-ends, deployment, and AI
+      features such as natural-language search that hold up under real use. I've led teams of up to five
+      and still write most of the code.
+    </p>
 
-            <UButton
-              size="xl"
-              variant="outline"
-              color="gray"
-              :to="resumeUrl"
-              target="_blank"
-              icon="i-heroicons-arrow-down-tray"
-              class="rounded-full min-h-11"
-            >
-              Resume
-            </UButton>
-          </div>
+    <div class="rise mt-10 flex flex-wrap items-center gap-3" style="--d: 260ms">
+      <NuxtLink to="/#work" class="btn btn-solid">See the work</NuxtLink>
+      <NuxtLink to="/resume/muhammad-ans-resume.pdf" target="_blank" class="btn btn-line">Download CV</NuxtLink>
+      <a href="mailto:ans2003@gmail.com" class="text-link ml-2 inline-flex min-h-11 items-center">ans2003@gmail.com</a>
+    </div>
 
-          <div class="flex items-center justify-center md:justify-start gap-4 pt-8 border-t border-gray-100 dark:border-gray-800">
-            <UButton
-              v-for="social in socialLinks"
-              :key="social.label"
-              :icon="social.icon"
-              :to="social.to"
-              target="_blank"
-              variant="ghost"
-              color="gray"
-              size="lg"
-              class="rounded-full min-h-11 min-w-11 justify-center"
-              :aria-label="social.label"
-            />
-          </div>
-        </div>
-
-        <div v-reveal="{ x: 16, y: 0, delay: 160, duration: 900 }" class="flex-1 relative w-full max-w-md">
-            <div class="absolute inset-0 bg-gradient-to-tr from-primary-500/20 to-purple-500/20 rounded-full blur-3xl" />
-            <div class="relative bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 border border-gray-100 dark:border-gray-700 shadow-2xl">
-              <div class="space-y-4">
-                <div class="flex items-center gap-3 mb-6">
-                  <div class="w-3 h-3 rounded-full bg-red-500" />
-                  <div class="w-3 h-3 rounded-full bg-yellow-500" />
-                  <div class="w-3 h-3 rounded-full bg-green-500" />
-                </div>
-                <div class="space-y-2 font-mono text-sm">
-                  <div class="flex">
-                    <span class="text-purple-500 mr-2">const</span>
-                    <span class="text-blue-500 mr-2">developer</span>
-                    <span class="text-gray-400">=</span>
-                    <span class="text-gray-400 ml-2">{</span>
-                  </div>
-                  <div class="pl-4">
-                    <span class="text-gray-400">name:</span>
-                    <span class="text-green-500 ml-2">'Muhammad'</span>,
-                  </div>
-                  <div class="pl-4">
-                    <span class="text-gray-400">role:</span>
-                    <span class="text-green-500 ml-2">'Fullstack Dev'</span>,
-                  </div>
-                  <div class="pl-4">
-                    <span class="text-gray-400">experience:</span>
-                    <span class="text-orange-500 ml-2">10</span>,
-                  </div>
-                  <div class="pl-4">
-                    <span class="text-gray-400">stack:</span>
-                    <span class="text-gray-400">[</span><span class="text-green-500">'Laravel'</span><span class="text-gray-400">,</span>
-                    <span class="text-green-500">'Nuxt'</span><span class="text-gray-400">,</span>
-                    <span class="text-green-500">'Vue 3'</span><span class="text-gray-400">,</span>
-                    <span class="text-green-500">'React'</span><span class="text-gray-400">],</span>
-                  </div>
-                  <div class="pl-4">
-                    <span class="text-gray-400">ai:</span>
-                    <span class="text-gray-400">[</span>
-                    <span class="text-green-500">'Gemini'</span>,
-                    <span class="text-green-500">'pgvector'</span>
-                    <span class="text-gray-400">]</span>
-                  </div>
-                  <div class="text-gray-400">}</div>
-                </div>
-              </div>
-            </div>
-        </div>
-      </div>
-    </UContainer>
+    <div class="rise mt-20" style="--d: 360ms">
+      <h2 class="text-[0.95rem] font-semibold">Live in production now</h2>
+      <ul class="mt-3 border-t border-ink">
+        <li v-for="product in liveProducts" :key="product.name">
+          <a
+            :href="product.url"
+            target="_blank"
+            rel="noopener"
+            class="group grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1 border-b border-rule py-4 sm:grid-cols-[auto_12rem_1fr_auto]"
+          >
+            <span class="live-dot translate-y-[-2px]" aria-hidden="true" />
+            <span class="font-semibold">{{ product.name }}</span>
+            <span class="col-start-2 text-graphite sm:col-start-auto">{{ product.what }}</span>
+            <span class="col-start-2 inline-flex items-center gap-1 text-accent group-hover:underline sm:col-start-auto">
+              {{ product.host }}
+              <UIcon name="i-heroicons-arrow-up-right" class="h-4 w-4" />
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>
