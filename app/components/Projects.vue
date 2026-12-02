@@ -66,9 +66,9 @@ const projects = [
   },
   {
     title: 'GIS Cloud',
-    role: 'Tech lead, team of five',
+    role: 'Tech lead, team of four',
     period: '2024 – 2025',
-    description: 'A collaborative web GIS platform where teams upload, style, edit and share geospatial data straight in the browser. Designed the database and data model for map shapes: a layer metadata table plus a shapes table created per uploaded layer, with its columns derived from that shapefile\'s own attributes — so any shapefile imports without a fixed schema, and removing a layer cleans up its data with it. Built the import path that turns an uploaded shapefile into stored map features, the rendering path that draws those layers on an OpenLayers map with per-layer colour and opacity, and full create, edit and delete of individual shapes on the map. Also built the layer-sharing model and a modules-and-roles permission system. Led a five-person team, authoring the bulk of the codebase and reviewing the rest through pull requests.',
+    description: 'A collaborative web GIS platform where teams upload, style, edit and share geospatial data straight in the browser. Designed the database and data model for map shapes: a layer metadata table plus a shapes table created per uploaded layer, with its columns derived from that shapefile\'s own attributes — so any shapefile imports without a fixed schema, and removing a layer cleans up its data with it. Built the import path that turns an uploaded shapefile into stored map features, the rendering path that draws those layers on an OpenLayers map with per-layer colour and opacity, and full create, edit and delete of individual shapes on the map. Also built the layer-sharing model and a modules-and-roles permission system. As tech lead on a four-person team, wrote the bulk of the codebase and reviewed the rest through pull requests.',
     tags: ['Laravel', 'Inertia.js', 'Vue 3', 'OpenLayers', 'MySQL spatial'],
     image: 'bg-gradient-to-br from-lime-500 to-emerald-600',
     images: [],

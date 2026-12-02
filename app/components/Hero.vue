@@ -20,7 +20,7 @@ const liveProducts = [
 
     <p class="rise mt-8 max-w-2xl text-lg text-graphite sm:text-xl" style="--d: 180ms">
       I own products from the data model to the last screen: APIs, Nuxt front-ends, deployment, and AI
-      features such as natural-language search that hold up under real use. I've led teams of up to five
+      features such as natural-language search that hold up under real use. I've been tech lead on small teams
       and still write most of the code.
     </p>
 

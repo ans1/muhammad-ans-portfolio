@@ -4,7 +4,7 @@ const experiences = [
     title: 'Independent Full-Stack Developer (Contract)',
     company: 'Independent, remote',
     date: 'Feb 2024 – Present',
-    description: 'Delivering end-to-end Laravel and Vue/Nuxt systems for clients on contract. Led a five-person team building a collaborative web GIS platform, worked across the HR and finance modules of MyOffice, a multi-tenant back-office platform for Maldives government offices (Australian client), and co-led its ground-up rewrite onto Vue 3, built Agilestsol EV — a live quote-to-invoice platform for an EV-charger retailer — and independently designed and built Safareva, a multi-vertical travel marketplace with AI search and AI agents that create listings.',
+    description: 'Delivering end-to-end Laravel and Vue/Nuxt systems for clients on contract. Tech lead on a four-person team building a collaborative web GIS platform, worked across the HR and finance modules of MyOffice, a multi-tenant back-office platform for Maldives government offices (Australian client), and co-led its ground-up rewrite onto Vue 3, built Agilestsol EV — a live quote-to-invoice platform for an EV-charger retailer — and independently designed and built Safareva, a multi-vertical travel marketplace with AI search and AI agents that create listings.',
     technologies: ['Laravel', 'Nuxt 4', 'Vue 3', 'Inertia.js', 'AI SDK']
   },
   {
