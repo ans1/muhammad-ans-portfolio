@@ -8,7 +8,7 @@ const projects = [
     title: 'Safareva',
     role: 'Solo — product, design & full stack',
     period: '2026 — present',
-    description: 'A multi-vertical travel package marketplace where agencies list packages and travellers browse and enquire. Built the full stack — Laravel REST API, admin panel, and a Nuxt 4 / Nuxt UI v4 front-end — architected around dynamic service types (Pilgrimage, Holidays, and more), each with its own theme and navigation. Built three production AI features end-to-end on the Laravel AI SDK (Gemini with Groq failover): a natural-language "vibe search" that turns free-text queries like "7-day Umrah in Ramadan for a family" into structured catalogue filters, using pgvector cosine similarity over taxonomy embeddings so prompt size stays flat as the catalogue grows; an AI package builder that extracts structured package data from pasted supplier text or generates a draft from a short brief, applied transactionally with server-side name resolution and per-field confidence reporting; and an image gate where one vision call per upload decides both whether a photo is safe to publish and which vertical it actually depicts, so a beach photo cannot be attached to a pilgrimage package — checked against the live service-type list, so adding a vertical needs no prompt change. Hardened the prompts to treat supplier text and text inside images as untrusted evidence rather than instructions, and bounded AI spend with caching, rate limiting, per-agent timeouts (the SDK only fails over on HTTP errors, not on a stalled provider) and graceful degradation to keyword search. Owned this one solo end-to-end: market research, complete UX/UI design, and the full implementation — no dedicated designer involved.',
+    description: 'A travel marketplace where agencies list packages and travellers compare and enquire. Built solo, from market research and UX design to production: a Laravel REST API with an admin panel, and a Nuxt 4 SSR storefront with agency dashboards and multi-currency pricing. Each vertical (Pilgrimage, Tours and more) has its own theme, navigation and categories, and a new one launches from the admin with no code change. Shipped three AI features on the Laravel AI SDK, using Gemini with Groq failover. Natural-language search turns "7-day Umrah in Ramadan for a family" into catalogue filters, and pgvector retrieval keeps the prompt the same size as the catalogue grows. An AI listing builder turns pasted supplier text into a structured package with per-field confidence. A vision check confirms in one call that each upload is safe and matches its vertical. The prompts are hardened against injection, AI cost is capped with caching, rate limits and timeouts, and search falls back to keywords if the AI is down.',
     tags: ['Laravel', 'Nuxt 4', 'Laravel AI SDK', 'Gemini & Groq', 'Vision AI', 'pgvector', 'Solo Build'],
     image: 'bg-gradient-to-br from-blue-500 to-cyan-500',
     images: [
@@ -38,14 +38,14 @@ const projects = [
     links: { demo: 'https://production.uqujournalsys.org/', repo: '' }
   },
   {
-    title: 'Agilestsol',
-    role: 'Client project — design & full-stack build',
+    title: 'Agilestsol EV',
+    role: 'Client project — full-stack build',
     period: '2026',
-    description: 'A marketing and case-study site for a software studio, designed and built end to end. Every page — the home page included — is a content record rendered by one catch-all route against a template registry, so the site is already shaped like a CMS: replacing the placeholder data layer with a Laravel API happens behind a single composable, with nothing in the UI changing. Built on Nuxt 4 and Tailwind CSS v4 with the entire visual system in one design-token file, and prerendered to static HTML at build time so there is no runtime server to keep alive — the only server code is the contact endpoint, validated by a Zod schema shared by the client and the server. Scroll reveal, per-page SEO metadata and the sitemap are wired once and apply to every page automatically.',
-    tags: ['Nuxt 4', 'Tailwind v4', 'Static SSR', 'TypeScript', 'Zod', 'CMS-ready'],
+    description: 'Sales site and back office for a Lahore EV-charger retailer and installer. Customers build an itemised quotation online, choosing chargers, installation and cable runs, then download it as a branded PDF with a private share link and no account needed. Behind it, a team workspace turns quotes into invoices, with document numbering, edit history, archiving, payment settings and email delivery. Also built the product range, the installation video gallery and the SEO pages. Written in lightweight PHP with no framework, plus a CI-verified demo environment.',
+    tags: ['PHP 8', 'SQLite', 'Dompdf', 'Quotes & Invoices', 'GitHub Actions'],
     image: 'bg-gradient-to-br from-indigo-500 to-violet-600',
     images: [],
-    links: { demo: 'https://dev.agilestsol.com/', repo: '' }
+    links: { demo: 'https://ev.agilestsol.com/', repo: '' }
   },
   {
     title: 'GIS Cloud',
