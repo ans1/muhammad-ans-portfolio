@@ -19,18 +19,18 @@ const projects = [
     tags: ['Laravel', 'Nuxt 4', 'Nuxt UI', 'Laravel AI SDK', 'Gemini and Groq', 'PostgreSQL', 'pgvector'],
     image: 'bg-gradient-to-br from-blue-500 to-cyan-500',
     images: [
-      asset('/images/projects/safareva/01-homepage.png'),
-      asset('/images/projects/safareva/ai-assist-magic-fill.png'),
-      asset('/images/projects/safareva/02-homepage-holidays.png'),
-      asset('/images/projects/safareva/03-listing-holidays.png'),
-      asset('/images/projects/safareva/04-packages-menu.jpg'),
-      asset('/images/projects/safareva/05-agencies.png'),
-      asset('/images/projects/safareva/06-prefrencies.png')
+      asset('/images/projects/safareva/01-umrah-listing.webp'),
+      asset('/images/projects/safareva/02-hajj-listing.webp'),
+      asset('/images/projects/safareva/03-package-detail.webp'),
+      asset('/images/projects/safareva/04-agencies.webp'),
+      asset('/images/projects/safareva/ai-assist-magic-fill.png')
     ],
     captions: [
-      '',
-      'AI Assist in the package builder — Magic Fill extracts a complete structured package from pasted WhatsApp, Word or email text; AI Generate drafts one from a short brief. Built on the Laravel AI SDK with Gemini and Groq failover.',
-      '', '', '', '', ''
+      'Umrah listing: price and duration range, filter bar and package cards.',
+      'Hajj listing in the Pilgrimage vertical.',
+      'Package page with the agency card, WhatsApp and enquiry.',
+      'Agency directory. Every agency is checked before it is listed.',
+      'AI Assist in the package builder. Magic Fill turns pasted WhatsApp, Word or email text into a structured package; AI Generate drafts one from a short brief.'
     ],
     links: { demo: 'https://safareva.com/', repo: '' }
   },
@@ -53,6 +53,16 @@ const projects = [
     image: 'bg-gradient-to-br from-indigo-500 to-violet-600',
     images: [],
     links: { demo: 'https://ev.agilestsol.com/', repo: '' }
+  },
+  {
+    title: 'Agilestsol Tools',
+    role: 'Client project, full build',
+    period: '2026',
+    description: '35 free image, PDF, text and developer tools that run entirely in the browser, so files never leave the user’s device. Includes merge, split, sign, watermark, compress and password-protect for PDFs, HEIC to JPG, and an AI background remover that runs a U2Net model in a Web Worker. Static pages are built from one catalogue for SEO, and each release is checked and deployed atomically with rollback.',
+    tags: ['JavaScript', 'Web Workers', 'pdf-lib', 'ONNX Runtime Web', 'Python'],
+    image: 'bg-gradient-to-br from-indigo-500 to-violet-600',
+    images: [],
+    links: { demo: 'https://agilestsol.com/tools/', repo: '' }
   },
   {
     title: 'GIS Cloud',

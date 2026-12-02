@@ -15,7 +15,7 @@ export default defineNuxtConfig({
         { property: 'og:title', content: 'Muhammad Ans, Full-Stack Developer' },
         { property: 'og:description', content: '12 years building Laravel and Vue products, and keeping them running in production.' },
         { property: 'og:url', content: 'https://ans1.github.io/muhammad-ans-portfolio/' },
-        { property: 'og:image', content: 'https://ans1.github.io/muhammad-ans-portfolio/images/projects/safareva/01-homepage.png' },
+        { property: 'og:image', content: 'https://ans1.github.io/muhammad-ans-portfolio/images/projects/safareva/01-umrah-listing.jpg' },
         { name: 'twitter:card', content: 'summary_large_image' }
       ]
     }

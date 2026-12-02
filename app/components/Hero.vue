@@ -3,6 +3,7 @@
 const liveProducts = [
   { name: 'Safareva', what: 'Travel marketplace, built solo', url: 'https://safareva.com/', host: 'safareva.com' },
   { name: 'Agilestsol EV', what: 'Quotes and invoices for an EV-charger retailer', url: 'https://ev.agilestsol.com/', host: 'ev.agilestsol.com' },
+  { name: 'Agilestsol Tools', what: '35 file tools that run in the browser', url: 'https://agilestsol.com/tools/', host: 'agilestsol.com/tools' },
   { name: 'UQU Journals', what: 'Journal publishing for Umm Al-Qura University', url: 'https://production.uqujournalsys.org/', host: 'uqujournalsys.org' }
 ]
 </script>
