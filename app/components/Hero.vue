@@ -9,7 +9,7 @@ const liveProducts = [
 </script>
 
 <template>
-  <section id="home" class="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 md:pb-28 md:pt-24">
+  <section id="home" class="mx-auto max-w-6xl overflow-x-clip px-5 pb-20 pt-16 sm:px-8 md:pb-28 md:pt-24">
     <div class="grid items-center gap-12 lg:grid-cols-[1fr_24rem] xl:grid-cols-[1fr_27rem]">
       <div>
         <p class="rise text-graphite" style="--d: 0ms">

@@ -1,6 +1,8 @@
 <template>
-  <section id="contact" class="bg-ink text-paper">
-    <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
+  <section id="contact" class="relative overflow-clip bg-ink text-paper">
+    <ContactLottie class="absolute -bottom-40 -right-48 h-[34rem] w-[34rem] opacity-[0.16] sm:-right-24 lg:-top-24 lg:bottom-auto lg:right-[-6rem] lg:h-[46rem] lg:w-[46rem]" />
+
+    <div class="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
       <div class="ledger">
         <h2 class="ledger-title">Contact</h2>
 
